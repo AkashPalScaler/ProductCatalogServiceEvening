@@ -3,6 +3,8 @@ package com.scaler.productcatalogserviceevening.controllers;
 import com.scaler.productcatalogserviceevening.dtos.CategoryDto;
 import com.scaler.productcatalogserviceevening.dtos.ProductDto;
 import com.scaler.productcatalogserviceevening.dtos.ProductPitchDto;
+import com.scaler.productcatalogserviceevening.mappers.ProductMapper;
+import com.scaler.productcatalogserviceevening.mappers.ProductMapper;
 import com.scaler.productcatalogserviceevening.models.Category;
 import com.scaler.productcatalogserviceevening.models.Product;
 import com.scaler.productcatalogserviceevening.services.IProductService;
@@ -30,11 +32,13 @@ public class ProductController {
     IProductService productService;
     PitchService pitchService;
     IProductService supplierService;
+    ProductMapper productMapper;
 
-    public ProductController(IProductService productService, PitchService pitchService,@Qualifier("dummyJsonAPIService") IProductService supplierService) {
+    public ProductController(IProductService productService, PitchService pitchService,@Qualifier("dummyJsonAPIService") IProductService supplierService,  ProductMapper productMapper) {
         this.productService = productService;
         this.pitchService = pitchService;
         this.supplierService = supplierService;
+        this.productMapper = productMapper;
     }
 
     @GetMapping("/{id}")
@@ -49,7 +53,7 @@ public class ProductController {
             return ResponseEntity.notFound().build();
         }
 //        return new ResponseEntity<>(from(product), HttpStatus.OK);
-        return ResponseEntity.ok(from(product));
+        return ResponseEntity.ok(productMapper.toDto(product));
     }
 
     @GetMapping("/{id}/pitch")
@@ -79,25 +83,25 @@ public class ProductController {
                                               @RequestParam(required = false) BigDecimal maxPrice,
                                               Pageable pageable){
         Page<Product> products = productService.searchProduct(minPrice, maxPrice, pageable);
-        Page<ProductDto> productDtos = products.map(product -> from(product));
+        Page<ProductDto> productDtos = products.map(product -> productMapper.toDto(product));
         return new PagedModel<>(productDtos);
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<ProductDto> replaceProduct(@PathVariable("id") Long id, @RequestBody ProductDto productDto){
         productDto.setId(id);
-        Product product = productService.updateProduct(from(productDto));
+        Product product = productService.updateProduct(productMapper.toEntity(productDto));
         if(product == null){
             return ResponseEntity.notFound().build();
         }
-        return ResponseEntity.ok(from(product));
+        return ResponseEntity.ok(productMapper.toDto(product));
     }
 
 
     @PostMapping
     public ResponseEntity<ProductDto> createProduct(@RequestBody ProductDto productDto){
-        Product product = productService.createProduct(from(productDto));
-        return ResponseEntity.ok(from(product));
+        Product product = productService.createProduct(productMapper.toEntity(productDto));
+        return ResponseEntity.ok(productMapper.toDto(product));
     }
 
     @PostMapping("/import")
@@ -110,43 +114,5 @@ public class ProductController {
             productService.createProduct(product);
         }
         return "All " + count  + "products have been imported";
-    }
-
-    private ProductDto from(Product product){
-        ProductDto productDto = new ProductDto();
-        productDto.setId(product.getId());
-        productDto.setName(product.getName());
-        productDto.setDescription(product.getDescription());
-        productDto.setPrice(product.getPrice());
-        productDto.setImageUrl(product.getImageUrl());
-
-        if(product.getCategory()!=null){
-            CategoryDto categoryDto = new CategoryDto();
-            categoryDto.setId(product.getCategory().getId());
-            categoryDto.setName(product.getCategory().getName());
-            categoryDto.setDescription(product.getCategory().getDescription());
-
-            productDto.setCategory(categoryDto);
-        }
-
-        return productDto;
-    }
-
-    private Product from(ProductDto productDto){
-        Product product = new Product();
-        product.setId(productDto.getId());
-        product.setName(productDto.getName());
-        product.setDescription(productDto.getDescription());
-        product.setPrice(productDto.getPrice());
-        product.setImageUrl(productDto.getImageUrl());
-
-        if(productDto.getCategory() != null){
-            Category category = new Category();
-            category.setId(productDto.getCategory().getId());
-            category.setName(productDto.getCategory().getName());
-            category.setDescription(productDto.getCategory().getDescription());
-            product.setCategory(category);
-        }
-        return product;
     }
 }

@@ -1,10 +1,7 @@
 package com.scaler.productcatalogserviceevening.models;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.ManyToOne;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -32,3 +29,7 @@ public class Product extends BaseModel {
 // Mapping table - category_products??
 
 // MERGE, DETACH - bean lifecycle
+
+// Lazy / Eager
+// Many@One and One@One - default Eager
+// One@Many and ManyToMany - default lazy
