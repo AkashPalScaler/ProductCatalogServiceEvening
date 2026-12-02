@@ -28,6 +28,32 @@ public class ProductMapper {
         return productDto;
     }
 
+    public Product applyPatch(Product existing, ProductDto patch){
+        if(patch == null){
+            return existing;
+        }
+        if(patch.getName() != null){
+            existing.setName(patch.getName());
+        }
+        if(patch.getDescription() != null){
+            existing.setDescription(patch.getDescription());
+        }
+        if(patch.getPrice() != null){
+            existing.setPrice(patch.getPrice());
+        }
+        if(patch.getImageUrl() != null){
+            existing.setImageUrl(patch.getImageUrl());
+        }
+        if(patch.getCategory() != null){
+            Category category = new Category();
+            category.setId(patch.getCategory().getId());
+            category.setName(patch.getCategory().getName());
+            category.setDescription(patch.getCategory().getDescription());
+            existing.setCategory(category);
+        }
+        return existing;
+    }
+
     public Product toEntity(ProductDto productDto){
         Product product = new Product();
         product.setId(productDto.getId());

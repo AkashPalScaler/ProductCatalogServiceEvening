@@ -98,6 +98,20 @@ public class ProductController {
     }
 
 
+    @PatchMapping("/{id}")
+    public ResponseEntity<ProductDto> patchProduct(@PathVariable("id") Long id, @RequestBody ProductDto productDto){
+        Product existing = productService.getProductById(id);
+        if(existing == null){
+            return ResponseEntity.notFound().build();
+        }
+        Product patched = productMapper.applyPatch(existing, productDto);
+        Product updated = productService.updateProduct(patched);
+        if(updated == null){
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(productMapper.toDto(updated));
+    }
+
     @PostMapping
     public ResponseEntity<ProductDto> createProduct(@RequestBody ProductDto productDto){
         Product product = productService.createProduct(productMapper.toEntity(productDto));

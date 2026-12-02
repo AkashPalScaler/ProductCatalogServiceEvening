@@ -27,12 +27,15 @@ public class StorageProductService implements IProductService {
         if(optionalProduct.isEmpty()){
             return null;
         }
+        Product existing = optionalProduct.get();
         Date now = new Date();
-        product.setId(product.getId());
+        product.setId(existing.getId());
         product.setState(State.ACTIVE);
-        product.setCreatedAt(product.getCreatedAt());
+        product.setCreatedAt(existing.getCreatedAt());
         product.setUpdatedAt(now);
-        product.setCategory(findOrCreateCategory(product.getCategory()));
+        if(product.getCategory() != null){
+            product.setCategory(findOrCreateCategory(product.getCategory()));
+        }
         return productRepository.save(product);
     }
 

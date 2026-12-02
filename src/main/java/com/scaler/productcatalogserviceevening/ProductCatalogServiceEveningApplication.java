@@ -8,6 +8,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class ProductCatalogServiceEveningApplication {
     public static void main(String[] args) {
+        System.out.println("Class path " + System.getProperty("java.class.path"));
         SpringApplication.run(ProductCatalogServiceEveningApplication.class, args);
 
     }
