@@ -32,8 +32,8 @@ public class DummyJsonAPIService implements IProductService{
     }
 
     @Override
-    public void deleteProduct(Long id) {
-
+    public boolean deleteProduct(Long id) {
+        return false;
     }
 
     private final RestTemplate restTemplate;

@@ -12,7 +12,7 @@ public interface IProductService {
     List<Product> getAllProducts();
     Product createProduct(Product product);
     Product updateProduct(Product product);
-    void deleteProduct(Long id);
+    boolean deleteProduct(Long id);
     Page<Product> searchProduct(BigDecimal minPrice, BigDecimal maxPrice, Pageable pageable);
 }
 // Put (replaces entire object with new values being sent) and Patch (updates only the fields sent)

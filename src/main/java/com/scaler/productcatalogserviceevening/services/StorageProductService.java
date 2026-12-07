@@ -15,6 +15,7 @@ import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @Primary
 @Service
@@ -37,11 +38,6 @@ public class StorageProductService implements IProductService {
             product.setCategory(findOrCreateCategory(product.getCategory()));
         }
         return productRepository.save(product);
-    }
-
-    @Override
-    public void deleteProduct(Long id) {
-
     }
 
     @Override
@@ -104,6 +100,19 @@ public class StorageProductService implements IProductService {
         newCategory.setUpdatedAt(now);
 
         return categoryRepository.save(newCategory);
+    }
+    @Override
+    public boolean deleteProduct(Long id) {
+        Optional<Product> optionalProduct = productRepository.findByIdAndState(id, State.ACTIVE);
+        if (optionalProduct.isEmpty()) {
+            return false;
+        }
+
+        Product product = optionalProduct.get();
+        product.setState(State.INACTIVE);
+        product.setUpdatedAt(new Date());
+        productRepository.save(product);
+        return true;
     }
 
 }
