@@ -18,6 +18,7 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.UUID;
 
 @Service
 public class DummyJsonAPIService implements IProductService{
@@ -32,7 +33,7 @@ public class DummyJsonAPIService implements IProductService{
     }
 
     @Override
-    public boolean deleteProduct(Long id) {
+    public boolean deleteProduct(UUID id) {
         return false;
     }
 
@@ -44,7 +45,7 @@ public class DummyJsonAPIService implements IProductService{
         this.dummyJsonAPIBaseUrl = "https://dummyjson.com";
     }
     @Override
-    public Product getProductById(Long id) {
+    public Product getProductById(UUID id) {
         try{
             ResponseEntity<DummyJsonProductDto> responseEntity =
                     restTemplate.getForEntity(dummyJsonAPIBaseUrl+"/products/{id}", DummyJsonProductDto.class, id);
@@ -78,7 +79,6 @@ public class DummyJsonAPIService implements IProductService{
 
     private Product from(DummyJsonProductDto dummyJsonProductDto){
         Product product = new Product();
-        product.setId(dummyJsonProductDto.getId());
         product.setName(dummyJsonProductDto.getTitle());
         product.setDescription(dummyJsonProductDto.getDescription());
         product.setPrice(dummyJsonProductDto.getPrice());

@@ -43,11 +43,8 @@ public class ProductController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ProductDto> getProductById(@PathVariable("id") Long id, HttpEntity<Object> httpEntity){
+    public ResponseEntity<ProductDto> getProductById(@PathVariable("id") UUID id, HttpEntity<Object> httpEntity){
 
-        if(id < 1){
-            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
-        }
         Product product = productService.getProductById(id);
         if(product == null){
 //            return new  ResponseEntity<>(HttpStatus.NOT_FOUND);
@@ -58,10 +55,7 @@ public class ProductController {
     }
 
     @GetMapping("/{id}/pitch")
-    public ResponseEntity<ProductPitchDto> getProductPitchById(@PathVariable("id") Long id, HttpEntity<Object> httpEntity){
-        if(id < 1){
-            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
-        }
+    public ResponseEntity<ProductPitchDto> getProductPitchById(@PathVariable("id") UUID id, HttpEntity<Object> httpEntity){
         Product product = productService.getProductById(id);
         if(product == null){
 //            return new  ResponseEntity<>(HttpStatus.NOT_FOUND);
@@ -89,7 +83,7 @@ public class ProductController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<ProductDto> replaceProduct(@PathVariable("id") Long id, @RequestBody ProductDto productDto){
+    public ResponseEntity<ProductDto> replaceProduct(@PathVariable("id") UUID id, @RequestBody ProductDto productDto){
         productDto.setId(id);
         Product product = productService.updateProduct(productMapper.toEntity(productDto));
         if(product == null){
@@ -100,7 +94,7 @@ public class ProductController {
 
 
     @PatchMapping("/{id}")
-    public ResponseEntity<ProductDto> patchProduct(@PathVariable("id") Long id, @RequestBody ProductDto productDto){
+    public ResponseEntity<ProductDto> patchProduct(@PathVariable("id") UUID id, @RequestBody ProductDto productDto){
         Product existing = productService.getProductById(id);
         if(existing == null){
             return ResponseEntity.notFound().build();
@@ -132,7 +126,7 @@ public class ProductController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteProduct(@PathVariable("id") Long id) {
+    public ResponseEntity<Void> deleteProduct(@PathVariable("id") UUID id) {
         System.out.println("Delete product");
         if (!productService.deleteProduct(id)) {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);

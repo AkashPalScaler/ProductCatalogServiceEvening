@@ -171,3 +171,42 @@ opencode mcp add --global catalog -- java -jar /Users/akashpal/IdeaProjects/cata
 - Using the catalog tool, which categories do we sell and how many products are in each?
 - Using the catalog tool, which 3 products over 100 dollars are cheapest? Give id, name, price.
 - You are helping the buying team. Using the catalog tool, write a short summary of our catalog: how many products we have, the price range, and the three biggest categories. Then compare products 7 and 9 in two lines.
+
+## 13. Advanced module — resilience building exercise
+
+### Slow friend
+
+Make the friend slow:
+
+```bash
+curl "localhost:9000/set?delay=20000"
+```
+
+Run 10 requests in a loop, then check whether the service stays responsive:
+
+```bash
+for i in $(seq 1 10); do
+  (curl -s -o /dev/null -m 30 -X DELETE localhost:8080/products/999999 -H "Authorization: Bearer x" &)
+done
+sleep 1
+curl -s -m 8 -o /dev/null -w "%{http_code}\n" "localhost:8080/products/search?size=1"
+```
+
+### Flaky friend
+
+Make the friend flaky (70% of calls fail):
+
+```bash
+curl "localhost:9000/set?delay=0&fail=70"
+```
+
+Make an authenticated request 20 times in a loop and count how many got through:
+
+```bash
+ok=0
+for i in $(seq 1 20); do
+  c=$(curl -s -o /dev/null -w "%{http_code}" -X DELETE localhost:8080/products/999999 -H "Authorization: Bearer x")
+  [ "$c" = "404" ] && ok=$((ok+1))
+done
+echo "$ok of 20 got through"
+```

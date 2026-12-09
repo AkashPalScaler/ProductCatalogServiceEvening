@@ -5,15 +5,19 @@ import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
+import org.hibernate.annotations.UuidGenerator;
 
 import java.util.Date;
+import java.util.UUID;
+
 @Getter
 @Setter
 @MappedSuperclass
 public class BaseModel {
     @Id // this is the primary key
-    @GeneratedValue(strategy = GenerationType.IDENTITY) // 1, 2, 3 // How to auytomatically add ids
-    private Long id;
+    @GeneratedValue
+    @UuidGenerator(style = UuidGenerator.Style.VERSION_7)
+    private UUID id;
     @CreationTimestamp
     private Date createdAt;
     @UpdateTimestamp

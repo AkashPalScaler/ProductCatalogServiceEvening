@@ -6,13 +6,14 @@ import org.springframework.data.domain.Pageable;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.UUID;
 
 public interface IProductService {
-    Product getProductById(Long id);
+    Product getProductById(UUID id);
     List<Product> getAllProducts();
     Product createProduct(Product product);
     Product updateProduct(Product product);
-    boolean deleteProduct(Long id);
+    boolean deleteProduct(UUID id);
     Page<Product> searchProduct(BigDecimal minPrice, BigDecimal maxPrice, Pageable pageable);
 }
 // Put (replaces entire object with new values being sent) and Patch (updates only the fields sent)

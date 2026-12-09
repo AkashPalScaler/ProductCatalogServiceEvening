@@ -1,6 +1,6 @@
 SET @MYSQLDUMP_TEMP_LOG_BIN = @@SESSION.SQL_LOG_BIN;
 SET @@SESSION.SQL_LOG_BIN= 0;
-SET @@GLOBAL.GTID_PURGED=/*!80000 '+'*/ '3d618b32-e10b-11f1-ba17-2a9e981fd2c2:1-2037';
+SET @@GLOBAL.GTID_PURGED=/*!80000 '+'*/ '3d618b32-e10b-11f1-ba17-2a9e981fd2c2:1-2931';
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `category` (

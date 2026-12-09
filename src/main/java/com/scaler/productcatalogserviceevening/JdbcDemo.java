@@ -4,6 +4,7 @@ import com.scaler.productcatalogserviceevening.models.Product;
 
 import java.math.BigDecimal;
 import java.sql.*;
+import java.util.UUID;
 
 public class JdbcDemo {
     public static void main(String[] args) throws SQLException {
@@ -27,7 +28,7 @@ public class JdbcDemo {
             ResultSet rs = ps.executeQuery();
             if (rs.next()) {
                 Product product = new Product();
-                product.setId(rs.getLong("id"));
+                product.setId(UUID.fromString(rs.getString("id")));
                 product.setName(rs.getString("name"));
 //                product.setPrice(rs.getDouble("price"));
                 System.out.println(product.getName() + " costs " + product.getPrice());

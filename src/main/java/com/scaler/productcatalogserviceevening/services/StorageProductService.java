@@ -57,7 +57,7 @@ public class StorageProductService implements IProductService {
     }
 
     @Override
-    public Product getProductById(Long id) {
+    public Product getProductById(UUID id) {
         return productRepository.findByIdAndState(id, State.ACTIVE).orElse(null);
 
     }
@@ -102,7 +102,7 @@ public class StorageProductService implements IProductService {
         return categoryRepository.save(newCategory);
     }
     @Override
-    public boolean deleteProduct(Long id) {
+    public boolean deleteProduct(UUID id) {
         Optional<Product> optionalProduct = productRepository.findByIdAndState(id, State.ACTIVE);
         if (optionalProduct.isEmpty()) {
             return false;

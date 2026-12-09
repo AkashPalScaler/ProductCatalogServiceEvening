@@ -3,10 +3,12 @@ package com.scaler.productcatalogserviceevening.dtos;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.util.UUID;
+
 @Getter
 @Setter
 public class ProductPitchDto {
     private String productName;
-    private Long productId;
+    private UUID productId;
     private String pitchNotification;
 }
