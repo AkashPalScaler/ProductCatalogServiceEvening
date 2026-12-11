@@ -9,6 +9,7 @@ import com.scaler.productcatalogserviceevening.models.Category;
 import com.scaler.productcatalogserviceevening.models.Product;
 import com.scaler.productcatalogserviceevening.services.IProductService;
 import com.scaler.productcatalogserviceevening.services.PitchService;
+import com.scaler.productcatalogserviceevening.services.StorageProductService;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBooleanProperties;
@@ -35,7 +36,7 @@ public class ProductController {
     IProductService supplierService;
     ProductMapper productMapper;
 
-    public ProductController(IProductService productService, PitchService pitchService,@Qualifier("dummyJsonAPIService") IProductService supplierService,  ProductMapper productMapper) {
+    public ProductController(@Qualifier("storageProductService") IProductService productService, PitchService pitchService,@Qualifier("dummyJsonAPIService") IProductService supplierService,  ProductMapper productMapper) {
         this.productService = productService;
         this.pitchService = pitchService;
         this.supplierService = supplierService;

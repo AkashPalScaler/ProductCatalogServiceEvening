@@ -20,13 +20,13 @@ import java.io.IOException;
 @Component
 public class TokenCheckFilter extends OncePerRequestFilter {
     // authUrl, restTemplate
-    private final RestTemplate restTemplate;
-    private final String authServiceBaseUrl;
+//    private final RestTemplate restTemplate;
+//    private final String authServiceBaseUrl;
     private final AuthClient authClient;
 
-    public  TokenCheckFilter(@Value("${auth.service.url}") String authServiceBaseUrl, RestTemplateBuilder restTemplateBuilder, AuthClient authClient) {
-        this.authServiceBaseUrl = authServiceBaseUrl;
-        this.restTemplate = restTemplateBuilder.build();
+    public  TokenCheckFilter(AuthClient authClient) {
+//        this.authServiceBaseUrl = authServiceBaseUrl;
+//        this.restTemplate = restTemplateBuilder.build();
         this.authClient = authClient;
     }
 

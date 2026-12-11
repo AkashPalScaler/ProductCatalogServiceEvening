@@ -20,6 +20,13 @@ import java.util.UUID;
 @Primary
 @Service
 public class StorageProductService implements IProductService {
+    private final ProductRepository productRepository;
+    private final CategoryRepository categoryRepository;
+
+    public StorageProductService(ProductRepository productRepository, CategoryRepository categoryRepository) {
+        this.productRepository = productRepository;
+        this.categoryRepository = categoryRepository;
+    }
 
 
     @Override
@@ -42,19 +49,15 @@ public class StorageProductService implements IProductService {
 
     @Override
     public Page<Product> searchProduct(BigDecimal minPrice, BigDecimal maxPrice, Pageable pageable) {
-        if(minPrice != null && maxPrice != null){
-            return productRepository.findAllByPriceBetweenAndState(minPrice, maxPrice, State.ACTIVE, pageable);
+        if(minPrice == null && maxPrice == null){
+            return productRepository.findAllByState(State.ACTIVE, pageable);
         }
-        return productRepository.findAllByState(State.ACTIVE, pageable);
+        BigDecimal minimumPrice = minPrice == null ? BigDecimal.ZERO : minPrice;
+        BigDecimal maximumPrice = maxPrice == null ? new BigDecimal("1000000") : maxPrice;
+
+        return productRepository.findAllByPriceBetweenAndState(minimumPrice, maximumPrice, State.ACTIVE, pageable);
     }
 
-    private final ProductRepository productRepository;
-    private final CategoryRepository categoryRepository;
-
-    public StorageProductService(ProductRepository productRepository, CategoryRepository categoryRepository) {
-        this.productRepository = productRepository;
-        this.categoryRepository = categoryRepository;
-    }
 
     @Override
     public Product getProductById(UUID id) {
@@ -77,7 +80,7 @@ public class StorageProductService implements IProductService {
         product.setCreatedAt(now);
         product.setUpdatedAt(now);
         product.setState(State.ACTIVE);
-        product.setCategory(findOrCreateCategory(product.getCategory()));
+//        product.setCategory(findOrCreateCategory(product.getCategory()));
         product = productRepository.save(product);
         return product;
     }
@@ -85,6 +88,7 @@ public class StorageProductService implements IProductService {
 
 
     public Category findOrCreateCategory(Category category) {
+        System.out.println("findOrCreateCategory");
         Optional<Category> optionalCategory = categoryRepository.findByName(category.getName());
         if (optionalCategory.isPresent()) {
             return optionalCategory.get();
